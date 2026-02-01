@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --soft-rose: #ff8fab;
+            --warm-cream: #fff9f9;
+            --text-color: #4a3f41;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--warm-cream);
+            font-family: 'Playpen Sans', cursive;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        #main-card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 80%;
+            max-width: 300px;
+            padding: 3rem 1.5rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.25);
+            z-index: 10;
+            text-align: center;
+            border: 2px solid white;
+        }
+
+        /* Cute Icon Pulsing instead of GIF */
+        .icon-container {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: var(--text-color);
+            font-size: 1.6rem;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+        }
+
+        button {
+            width: 170px;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playpen Sans', cursive;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            touch-action: none; /* Prevents scrolling when trying to click No */
+        }
+
+        #yesBtn {
+            background-color: var(--primary-pink);
+            color: white;
+            box-shadow: 0 6px 15px rgba(255, 183, 197, 0.4);
+        }
+
+        #noBtn {
+            background-color: white;
+            color: var(--text-color);
+            border: 1.5px solid #ffccd5;
+        }
+
+        /* Floating Heart Animation */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            15% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.3) rotate(15deg); opacity: 0; }
+        }
+
+        #message { display: none; }
+        
+        .yay-text {
+            color: var(--soft-rose);
+            font-size: 1.8rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div id="question-area">
+            <div class="icon-container">💝</div>
+            <h1>kimaya will you be my Valentine?</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showSuccess()">Yes!</button>
+                <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="message">
+            <div class="icon-container">✨💖✨</div>
+            <h1 class="yay-text">I knew you'd say yes!! YAY!!</h1>
+            <p style="font-size: 3rem; margin: 0;"></p>
+        </div>
+    </div>
+
+    <script>
+        // Logic to make the 'No' button run away
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const padding = 50; 
+            
+            // Calculate random coordinates within the phone screen
+            const maxWidth = window.innerWidth - btn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - btn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxWidth));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxHeight));
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // Action when 'Yes' is clicked
+        function showSuccess() {
+            document.getElementById('question-area').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+            
+            // Create a burst of 50 hearts instantly
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+
+        // Background Heart Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const hearts = ['❤️', '💖', '💕', '💗', '💓'];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 10 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Start constant floating background hearts
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
